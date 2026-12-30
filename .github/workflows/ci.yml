@@ -1,0 +1,38 @@
+name: SecureBuild quality checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -v
+      - run: node --check dashboard.js
+      - run: python smoke.py
+      - run: mkdir -p reports
+      - run: python benchmark.py --report reports/benchmark.json
+      - name: Verify risky demo blocks a release
+        run: |
+          set +e
+          python cli.py --demo risky --mode fixture --report reports/risky.json --sbom reports/risky-sbom.json --sarif reports/risky.sarif
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: Verify remediated demo passes the fixture gate
+        run: python cli.py --demo clean --mode fixture --baseline reports/risky.json --report reports/clean.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: securebuild-reports
+          path: reports/
