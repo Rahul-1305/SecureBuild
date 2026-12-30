@@ -1,0 +1,2 @@
+# Contributing
+Use Python 3.12; install requirements.txt; run unit tests, node --check dashboard.js, smoke.py and benchmark.py before proposing a change. Add deterministic synthetic tests for every new rule or gate behavior. Never commit real tokens, private source, confidential reports, local environments or proprietary dependency inventories. Keep new integrations opt-in and document scope/limitations. No license has been selected; consult the repository owner before redistribution.

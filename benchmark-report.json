@@ -1,0 +1,14 @@
+{
+  "fixture_cases": 12,
+  "repeats": 50,
+  "files_scanned": 600,
+  "true_positive": 400,
+  "false_positive": 0,
+  "false_negative": 0,
+  "true_negative": 8600,
+  "fixture_precision": 1.0,
+  "fixture_recall": 1.0,
+  "seconds": 0.0286,
+  "files_per_second": 21011.6,
+  "scope": "Designed synthetic fixtures; repeated to exercise deterministic behavior. Not representative of real-world accuracy or production throughput."
+}
